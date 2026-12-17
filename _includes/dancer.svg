@@ -1,0 +1,14 @@
+<svg class="scene" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+  <circle class="sun" cx="200" cy="185" r="150"/>
+  <path class="board" d="M62 338 L338 338 L384 384 L16 384 Z"/>
+  <path class="board-fold" d="M200 338 L200 384"/>
+  <g class="zs"><text x="326" y="288">z</text><text x="346" y="254">z</text><text x="364" y="208">z</text></g>
+  <g class="spin"><g class="body">
+    <g transform="translate(-9 0)"><g class="j ll1"><path class="leg far" d="M0 0V52"/><g transform="translate(0 52)"><g class="j ll2"><path class="leg far" d="M0 0V42"/><path class="shoe" d="M-11 40H9Q27 42 27 56H-11Z"/></g></g></g></g>
+    <g transform="translate(-15 -70)"><g class="j la1"><path class="arm far" d="M0 0V40"/><g transform="translate(0 40)"><g class="j la2"><path class="arm far" d="M0 0V30"/><circle class="skin" cy="40" r="11"/></g></g></g></g>
+    <path class="torso" d="M0 -4V-66"/>
+    <g transform="translate(0 -82)"><g class="j hd"><circle class="skin" cy="-26" r="25"/><path class="hat" d="M-27 -28A27 27 0 0 1 27 -28Z"/><path class="hat-band" d="M-27 -28H27"/></g></g>
+    <g transform="translate(9 0)"><g class="j rl1"><path class="leg" d="M0 0V52"/><g transform="translate(0 52)"><g class="j rl2"><path class="leg" d="M0 0V42"/><path class="shoe" d="M-11 40H9Q27 42 27 56H-11Z"/></g></g></g></g>
+    <g transform="translate(15 -70)"><g class="j ra1"><path class="arm" d="M0 0V40"/><g transform="translate(0 40)"><g class="j ra2"><path class="arm" d="M0 0V30"/><circle class="skin" cy="40" r="11"/></g></g></g></g>
+  </g></g>
+</svg>

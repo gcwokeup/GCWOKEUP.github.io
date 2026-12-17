@@ -1,0 +1,19 @@
+# Site settings
+title: Gino Capio
+description: "Gino Capio is a full-stack software engineer in Chicago with ten years of experience, mostly in Ruby on Rails, search and AI."
+keywords: Software, Engineering, Rails, Search, AI, Chicago
+author: Gino Paul Mendoza Capio
+baseurl: ""
+url: "https://gcwokeup.github.io"
+
+github_username: gcwokeup
+
+# Build settings
+# No remote theme: the layout in _layouts/ and the stylesheet in assets/css/
+# are self-contained. Adding a `theme:` back would reintroduce styles that
+# fight the ones here.
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor/
