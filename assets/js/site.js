@@ -10,8 +10,9 @@
   var scene = document.querySelector('.scene');
   var dancer = document.querySelector('.dancer');
   var caption = document.querySelector('.move');
-  var moves = [['toprock', 'Toprock'], ['freeze', 'Freeze'], ['headspin', 'Headspin']];
+  var moves = [['sit', 'Coding'], ['toprock', 'Toprock'], ['freeze', 'Freeze'], ['headspin', 'Headspin']];
   var current = 0;
+  var timer;
 
   function asleep() {
     return root.dataset.theme ? root.dataset.theme === 'dark' : dark.matches;
@@ -32,25 +33,33 @@
     dancer.setAttribute('aria-label', night ? 'Wake up' : 'Show the next move');
   }
 
+  /* Awake, he codes at the laptop first, then gets up to dance. */
+  function start() {
+    current = 0;
+    draw();
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      if (!asleep() && current === 0) { current = 1; draw(); }
+    }, 2200);
+  }
+
   function toggle() {
     root.dataset.theme = asleep() ? 'light' : 'dark';
     try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
-    current = 0;
-    draw();
+    start();
   }
 
   wake.addEventListener('click', toggle);
   if (dancer) {
     dancer.addEventListener('click', function () {
       if (asleep()) { toggle(); return; }
+      clearTimeout(timer);
       current = (current + 1) % moves.length;
       draw();
     });
   }
-  if (dark.addEventListener) dark.addEventListener('change', draw);
+  if (dark.addEventListener) dark.addEventListener('change', start);
 
-  /* Start lying down, then get up. */
-  if (scene) scene.setAttribute('data-move', 'sleep');
-  setTimeout(draw, 500);
+  start();
   label();
 })();

@@ -11,4 +11,5 @@
     <g transform="translate(9 0)"><g class="j rl1"><path class="leg" d="M0 0V52"/><g transform="translate(0 52)"><g class="j rl2"><path class="leg" d="M0 0V42"/><path class="shoe" d="M-11 40H9Q27 42 27 56H-11Z"/></g></g></g></g>
     <g transform="translate(15 -70)"><g class="j ra1"><path class="arm" d="M0 0V40"/><g transform="translate(0 40)"><g class="j ra2"><path class="arm" d="M0 0V30"/><circle class="skin" cy="40" r="11"/></g></g></g></g>
   </g></g>
+  <g class="laptop"><rect class="lid" x="138" y="250" width="124" height="74" rx="9"/><text class="lid-code" x="200" y="297" text-anchor="middle">&lt;/&gt;</text><rect class="laptop-base" x="126" y="320" width="148" height="12" rx="6"/></g>
 </svg>

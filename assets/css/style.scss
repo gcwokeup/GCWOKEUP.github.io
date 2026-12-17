@@ -180,6 +180,19 @@ section[id] { scroll-margin-top: 1rem; }
 }
 .scene[data-move='sleep'] .zs { opacity: 1; }
 
+/* Sitting cross-legged at the laptop. It is the first pose once JavaScript runs. */
+.scene[data-move='sit'], .js .scene:not([data-move]) {
+  --x: 200px; --y: 318px; --r: 0deg; --hd: 0deg;
+  --la1: -20deg; --la2: -40deg; --ra1: 20deg; --ra2: 40deg;
+  --ll1: 80deg; --ll2: -153deg; --rl1: -80deg; --rl2: 153deg;
+}
+
+.laptop { opacity: 0; transform: translateY(26px); }
+.scene[data-move='sit'] .laptop, .js .scene:not([data-move]) .laptop { opacity: 1; transform: none; }
+.lid { fill: #1b1533; }
+.lid-code { font-family: var(--display); font-weight: 900; font-size: 30px; fill: #7fe3bd; }
+.laptop-base { fill: #4c4568; }
+
 .body { transform: translate(var(--x), var(--y)) rotate(var(--r)); }
 .hd { transform: rotate(var(--hd)); }
 .la1 { transform: rotate(var(--la1)); }
@@ -241,6 +254,8 @@ section[id] { scroll-margin-top: 1rem; }
 
 @media (prefers-reduced-motion: no-preference) {
   .body, .j { transition: transform .75s var(--bounce); }
+  .laptop { transition: opacity .35s ease, transform .35s ease; }
+  .scene[data-move='sit'] .hd { animation: nod .5s ease-in-out infinite alternate; }
   .scene[data-move='toprock'] .spin { animation: rock .55s ease-in-out .8s infinite alternate; }
   .scene[data-move='headspin'] .spin { animation: headspin .42s ease-in-out .8s infinite alternate; }
   .scene[data-move='sleep'] .zs text { animation: drift 2.4s ease-in-out infinite; }
@@ -251,4 +266,5 @@ section[id] { scroll-margin-top: 1rem; }
 
 @keyframes rock { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-9px) rotate(3deg); } }
 @keyframes headspin { from { transform: scaleX(1); } to { transform: scaleX(-1); } }
+@keyframes nod { from { transform: rotate(-3deg); } to { transform: rotate(4deg); } }
 @keyframes drift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
