@@ -17,9 +17,15 @@
     return root.dataset.theme ? root.dataset.theme === 'dark' : dark.matches;
   }
 
+  function label() {
+    var text = asleep() ? 'Switch to light mode' : 'Switch to dark mode';
+    wake.setAttribute('aria-label', text);
+    wake.title = text;
+  }
+
   function draw() {
     var night = asleep();
-    wake.textContent = night ? 'Wake up' : 'Go to sleep';
+    label();
     if (!scene) return;
     scene.setAttribute('data-move', night ? 'sleep' : moves[current][0]);
     caption.textContent = night ? 'Shh, sleeping' : moves[current][1];
@@ -46,5 +52,5 @@
   /* Start lying down, then get up. */
   if (scene) scene.setAttribute('data-move', 'sleep');
   setTimeout(draw, 500);
-  wake.textContent = asleep() ? 'Wake up' : 'Go to sleep';
+  label();
 })();

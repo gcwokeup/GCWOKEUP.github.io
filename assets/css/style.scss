@@ -13,6 +13,8 @@
   --sun: #ff5c39;
   --track: #3d3bf3;
   --track-far: #2a28b8;
+  --show-moon: block;
+  --show-sun: none;
 
   --blue: #3d3bf3;
   --pink: #ffa3d1;
@@ -33,6 +35,8 @@
   --sun: #ffe08a;
   --track: #6f6dff;
   --track-far: #4b49d6;
+  --show-moon: none;
+  --show-sun: block;
 }
 
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { @include night; } }
@@ -88,12 +92,15 @@ section[id] { scroll-margin-top: 1rem; }
 @media (min-width: 44rem) { .site-header nav { display: flex; } }
 
 .wake {
-  display: none; border: 0; border-radius: 999px; padding: .65rem 1.15rem; min-height: 2.75rem;
-  background: var(--text); color: var(--hero); font-weight: 600; font-size: .9375rem;
+  display: none; border: 0; border-radius: 50%; padding: 0; width: 2.75rem; height: 2.75rem;
+  background: var(--text); color: var(--hero); place-items: center;
   transition: transform .25s var(--bounce), background-color .5s ease, color .5s ease;
 }
-.js .wake { display: block; }
-.wake:hover { transform: rotate(-3deg) scale(1.04); }
+.js .wake { display: grid; }
+.wake:hover { transform: rotate(-14deg) scale(1.08); }
+.wake svg { width: 1.4rem; height: 1.4rem; fill: currentColor; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.icon-moon { display: var(--show-moon); }
+.icon-sun { display: var(--show-sun); }
 
 /* ---- hero ------------------------------------------------------------ */
 
